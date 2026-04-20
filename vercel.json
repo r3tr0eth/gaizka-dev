@@ -1,9 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
   "headers": [
     {
-      "source": "/src/(.*)",
+      "source": "/dist/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {

@@ -1,0 +1,13 @@
+{
+  "name": "gaizka-dev",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal brand site for Gaizka Jimenez",
+  "scripts": {
+    "build": "esbuild src/components.jsx --loader:.jsx=jsx --outfile=dist/components.js && esbuild src/app.jsx --loader:.jsx=jsx --outfile=dist/app.js && esbuild src/blog.jsx --loader:.jsx=jsx --outfile=dist/blog.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

@@ -9,14 +9,17 @@ Built from a Claude Design handoff. Static site, no build step.
 - `index.html` — main landing page
 - `Blog.html` — field notes / writing
 - `styles/` — design tokens + site + blog styles
-- `src/` — content data, components, app roots (React via Babel standalone)
+- `src/` — content data + JSX sources (components, app roots)
+- `dist/` — compiled JS (checked in; regenerate with `npm run build`)
+
+React loads from jsDelivr CDN. JSX is precompiled at build time with esbuild — no in-browser Babel.
 
 ## Local
 
-Open `index.html` in a browser, or run a static server:
-
 ```bash
-npx serve .
+npm install
+npm run build
+npm start        # http://localhost:8000
 ```
 
 ## Deploy
