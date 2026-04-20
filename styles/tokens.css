@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Gaizka Design System — colors_and_type.css
+   Aesthetic: Operator — premium builder with cyberpunk restraint.
+   Dark-first. Single neon accent. Editorial tech.
+   ========================================================================== */
+
+/* ---------- Fonts (Google Fonts CDN) --------------------------------------
+   Geist        — display + UI sans (geometric grotesk, precise)
+   Instrument Serif — editorial long-form + big quotes (high contrast serif)
+   JetBrains Mono — code, metadata, labels, numerics
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* ---------- Neutrals (dark canvas, warm-cool mix) ---------------------- */
+  --ink-000: #0A0B0D;          /* page bg — obsidian, not pure black */
+  --ink-050: #101115;          /* raised surface */
+  --ink-100: #16181D;          /* card bg */
+  --ink-200: #1E2127;          /* elevated card */
+  --ink-300: #292D35;          /* hairline on dark */
+  --ink-400: #3A3F49;          /* divider strong */
+  --ink-500: #5A6070;          /* muted text on dark */
+  --ink-600: #858B99;          /* secondary text */
+  --ink-700: #B4B8C2;          /* body text dim */
+  --ink-800: #D9DCE2;          /* body text */
+  --ink-900: #F2F3F5;          /* bone — primary text on dark */
+  --ink-950: #FAFAF7;          /* chalk white for highlights */
+
+  /* ---------- Accents ----------------------------------------------------- */
+  --neon:     #C6FF3D;         /* electric lime — signature accent */
+  --neon-dim: #9ACC21;         /* pressed/active lime */
+  --neon-soft: rgba(198, 255, 61, 0.12);  /* lime wash */
+  --neon-glow: rgba(198, 255, 61, 0.35);  /* glow */
+
+  --amber:    #FFB547;         /* warm highlight, "in progress" */
+  --amber-dim: #D98E1F;
+
+  --rose:     #FF5577;         /* alerts, destructive */
+  --cyan:     #5EE3F5;         /* secondary signal — links/info */
+  --violet:   #B794FF;         /* rarely used — AI / experimental tags */
+
+  /* ---------- Semantic foreground / background --------------------------- */
+  --bg:        var(--ink-000);
+  --bg-raised: var(--ink-050);
+  --bg-card:   var(--ink-100);
+  --bg-hover:  var(--ink-200);
+
+  --fg:        var(--ink-900);
+  --fg-dim:    var(--ink-700);
+  --fg-muted:  var(--ink-500);
+  --fg-faint:  var(--ink-400);
+
+  --border:       var(--ink-300);
+  --border-strong: var(--ink-400);
+  --border-accent: var(--neon);
+
+  --accent:      var(--neon);
+  --accent-fg:   #0A0B0D;      /* black text ON accent */
+
+  /* ---------- Typography — families -------------------------------------- */
+  --font-display: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:    "Geist", "Inter", system-ui, sans-serif;
+  --font-serif:   "Instrument Serif", "Iowan Old Style", "Georgia", serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+
+  /* ---------- Typography — scale (fluid where it matters) ---------------- */
+  --t-micro:  10px;            /* all-caps metadata, corner ticks */
+  --t-xs:     12px;
+  --t-sm:     14px;
+  --t-base:   16px;
+  --t-lg:     18px;
+  --t-xl:     22px;
+  --t-2xl:    28px;
+  --t-3xl:    36px;
+  --t-4xl:    48px;
+  --t-5xl:    64px;
+  --t-6xl:    88px;
+  --t-hero:   clamp(56px, 10vw, 140px);
+
+  --lh-tight:    1.05;
+  --lh-snug:     1.2;
+  --lh-normal:   1.45;
+  --lh-relaxed:  1.6;
+
+  --ls-tight:    -0.03em;      /* big display */
+  --ls-snug:     -0.015em;
+  --ls-normal:   0;
+  --ls-wide:     0.05em;
+  --ls-wider:    0.12em;       /* all-caps labels */
+  --ls-widest:   0.22em;       /* micro caps */
+
+  /* ---------- Spacing ---------------------------------------------------- */
+  --sp-0: 0;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* ---------- Radii ------------------------------------------------------ */
+  --r-0: 0;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 6px;
+  --r-4: 8px;
+  --r-5: 12px;
+  --r-full: 999px;
+
+  /* ---------- Borders ---------------------------------------------------- */
+  --hair: 1px solid var(--border);
+  --hair-strong: 1px solid var(--border-strong);
+  --hair-accent: 1px solid var(--accent);
+
+  /* ---------- Shadows / glows -------------------------------------------- */
+  --shadow-sm:  0 1px 0 rgba(0,0,0,0.3);
+  --shadow-md:  0 8px 24px -8px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+  --shadow-lg:  0 24px 48px -16px rgba(0,0,0,0.7), 0 4px 8px rgba(0,0,0,0.4);
+  --glow-neon:  0 0 0 1px var(--neon), 0 0 24px var(--neon-glow);
+  --glow-neon-soft: 0 0 0 1px rgba(198,255,61,0.4), 0 0 16px rgba(198,255,61,0.15);
+  --inner-sheen: inset 0 1px 0 rgba(255,255,255,0.04);
+
+  /* ---------- Motion ----------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 120ms;
+  --dur:      180ms;
+  --dur-slow: 300ms;
+}
+
+/* ---------- Base reset-ish ------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Semantic typography ------------------------------------------ */
+
+/* Hero — massive editorial display, ideal for landing + section openers */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-hero);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg);
+}
+
+/* Hero with serif accent — mix display sans + italic serif */
+.t-hero-mix em,
+.t-hero-mix i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: var(--ls-snug);
+  color: var(--neon);
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-5xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin: 0 0 var(--sp-5) 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-4xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-snug);
+  margin: 0 0 var(--sp-4) 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-2xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-snug);
+  margin: 0 0 var(--sp-3) 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-xl);
+  line-height: var(--lh-snug);
+  margin: 0 0 var(--sp-3) 0;
+}
+
+h5, .h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-lg);
+  line-height: var(--lh-snug);
+  margin: 0 0 var(--sp-2) 0;
+}
+
+p, .p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--t-base);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-dim);
+  margin: 0 0 var(--sp-4) 0;
+  text-wrap: pretty;
+}
+
+.p-lead {
+  font-size: var(--t-xl);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+}
+
+/* Editorial pull quote / big statement */
+.t-quote {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--t-4xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-snug);
+  color: var(--fg);
+}
+
+/* All-caps tracked label — used above titles, in nav, on cards */
+.t-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  line-height: 1;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.t-label--accent { color: var(--neon); }
+.t-label--bright { color: var(--fg); }
+
+/* Tiny monospace metadata — timestamps, coordinates, version tags */
+.t-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-meta--caps {
+  text-transform: uppercase;
+  letter-spacing: var(--ls-widest);
+  font-size: var(--t-micro);
+}
+
+/* Inline code / kbd */
+code, .t-code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.92em;
+  background: var(--ink-200);
+  color: var(--neon);
+  padding: 2px 6px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--border);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  line-height: var(--lh-normal);
+  background: var(--ink-050);
+  color: var(--ink-800);
+  border: var(--hair);
+  border-radius: var(--r-3);
+  padding: var(--sp-5);
+  overflow-x: auto;
+}
+
+/* Link */
+a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+a:hover { color: var(--neon); border-bottom-color: var(--neon); }
+
+/* ---------- Utility classes ---------------------------------------------- */
+.font-display { font-family: var(--font-display); }
+.font-serif   { font-family: var(--font-serif); }
+.font-mono    { font-family: var(--font-mono); }
+
+.fg       { color: var(--fg); }
+.fg-dim   { color: var(--fg-dim); }
+.fg-muted { color: var(--fg-muted); }
+.fg-faint { color: var(--fg-faint); }
+.fg-neon  { color: var(--neon); }
+.fg-amber { color: var(--amber); }
+.fg-rose  { color: var(--rose); }
+.fg-cyan  { color: var(--cyan); }
+
+.bg-canvas { background: var(--bg); }
+.bg-card   { background: var(--bg-card); }
+.bg-raised { background: var(--bg-raised); }
+
+/* Selection */
+::selection { background: var(--neon); color: var(--accent-fg); }
+
+/* Scrollbar — thin, terminal-ish */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-050); }
+::-webkit-scrollbar-thumb { background: var(--ink-300); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
